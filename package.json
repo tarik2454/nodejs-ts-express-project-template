@@ -1,29 +1,55 @@
 {
   "name": "backend-test-task-vorcl",
   "version": "1.0.0",
-  "description": "",
-  "main": "app.ts",
+  "description": "Modular Express and TypeScript REST API template",
   "type": "module",
   "engines": {
-    "node": ">=19.0.0"
+    "node": "^22.13.0 || >=24"
   },
+  "packageManager": "npm@11.11.0",
   "scripts": {
-    "start": "node --loader ts-node/esm ./app.ts",
-    "dev": "nodemon --exec node --loader ts-node/esm ./app.ts"
+    "dev": "node --watch --env-file-if-exists=.env --import tsx src/server.ts",
+    "typecheck": "tsc",
+    "build": "tsc --project tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "lint": "eslint . --max-warnings=0",
+    "lint:fix": "eslint . --fix --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky",
+    "lint:staged": "lint-staged"
   },
   "dependencies": {
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.7",
-    "express": "^4.18.2",
-    "joi": "^17.11.0",
-    "morgan": "^1.10.0"
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "morgan": "^1.12.1",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/cors": "^2.8.17",
-    "@types/express": "^5.0.0",
-    "@types/morgan": "^1.9.9",
-    "nodemon": "^3.1.7",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.7.2"
+    "@eslint/js": "^10.0.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/morgan": "^1.9.10",
+    "@types/node": "^22.20.8",
+    "@types/swagger-ui-express": "^4.1.8",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.76.0"
+  },
+  "private": true,
+  "lint-staged": {
+    "*.{js,mjs,cjs,ts,mts,cts}": "eslint --max-warnings=0 --no-warn-ignored",
+    "!(*.{js,mjs,cjs,ts,mts,cts})": "prettier --check --ignore-unknown"
   }
 }
