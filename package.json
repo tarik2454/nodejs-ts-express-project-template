@@ -4,6 +4,9 @@
   "description": "",
   "main": "app.ts",
   "type": "module",
+  "engines": {
+    "node": ">=19.0.0"
+  },
   "scripts": {
     "start": "node --loader ts-node/esm ./app.ts",
     "dev": "nodemon --exec node --loader ts-node/esm ./app.ts"
