@@ -30,9 +30,9 @@ The `tsc` command uses TypeScript 7. The `typescript` alias supplies the TypeScr
 
 Running `npm ci` in a Git clone installs the Husky hook. At commit time, lint-staged runs ESLint and its Prettier rule on staged JavaScript and TypeScript. Prettier checks other supported staged files directly. These checks report problems and leave the staged content intact. Use `npm run lint:fix` or `npm run format` to apply fixes, then stage the intended changes again.
 
-## CI and dependency updates
+## CI
 
-CI scans the checked-out source with Gitleaks and redacts any secrets in the logs. It also audits production dependencies and checks that the Docker image builds. Dependabot checks npm packages, GitHub Actions, and the Docker base image weekly.
+CI scans the checked-out source with Gitleaks and redacts any secrets in the logs. It also audits production dependencies and checks that the Docker image builds.
 
 ## Health and API documentation
 
